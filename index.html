@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🌸%3C/text%3E%3C/svg%3E">
+  <title>A peony for Frencie</title>
+  <style>
+    :root {
+      --ink: #f8edf1;
+      --muted: #bcadb4;
+      --pink: #f0a0b8;
+      --pink-hot: #dc668d;
+      --night: #08090d;
+      --panel: #17151b;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 72% 48%, rgba(95, 61, 91, .24), transparent 28%),
+        linear-gradient(135deg, #090a0e 0%, #100e14 58%, #08090c 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .09;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(8,9,13,.72);
+      backdrop-filter: blur(18px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 24px;
+      font: 800 16px/1 Georgia, serif;
+      letter-spacing: -.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: #ef4f82;
+      box-shadow: 0 6px 20px rgba(239,79,130,.24);
+    }
+    .search {
+      height: 42px;
+      min-width: 120px;
+      flex: 1;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 999px;
+      color: #9e969e;
+      background: rgba(255,255,255,.055);
+      font-size: 13px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #d4ccd1;
+      background: rgba(255,255,255,.06);
+    }
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(280px, 32%) 1fr;
+      padding: 74px 20px 0;
+    }
+    .love-card {
+      position: relative;
+      z-index: 12;
+      align-self: end;
+      margin: 0 0 30px 22px;
+      width: min(360px, calc(100% - 44px));
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      background: rgba(21,18,24,.86);
+      box-shadow: 0 24px 60px rgba(0,0,0,.36);
+      backdrop-filter: blur(18px);
+    }
+    .card-image {
+      position: relative;
+      height: clamp(260px, 44vh, 430px);
+      overflow: hidden;
+      border-radius: 17px;
+      background:
+        linear-gradient(rgba(5,7,12,.08), rgba(5,7,12,.48)),
+        url("frencie-flowers.jpg") center 58% / cover no-repeat,
+        #151722;
+    }
+    .card-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .22;
+      background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.08) 39px 40px),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.06) 39px 40px);
+      mask-image: linear-gradient(to bottom, #000, transparent);
+    }
+    .card-flower {
+      position: absolute;
+      inset: 8% 5% 0;
+      width: 90%;
+      height: 92%;
+      display: none;
+    }
+    .card-copy {
+      position: absolute;
+      z-index: 4;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+    }
+    .eyebrow {
+      margin: 0 0 7px;
+      color: #e5a9bb;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      max-width: 310px;
+      font: 400 clamp(24px, 3vw, 38px)/1.02 Georgia, serif;
+      text-wrap: balance;
+      text-shadow: 0 3px 18px rgba(0,0,0,.5);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    h1.swap { opacity: 0; transform: translateY(8px); }
+    .actions {
+      display: flex;
+      gap: 8px;
+      padding: 12px 4px 2px;
+    }
+    button {
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      font: 800 13px/1 Inter, sans-serif;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active { transform: scale(.96); }
+    #yes {
+      flex: 1;
+      color: #fff;
+      background: linear-gradient(135deg, #ef7b9c, #be3f67);
+      box-shadow: 0 8px 22px rgba(202,65,105,.22);
+    }
+    #no {
+      width: 86px;
+      color: #e8dfe3;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+    .moodboard {
+      position: relative;
+      height: calc(100dvh - 74px);
+      overflow: hidden;
+      padding: 18px 0 0 10px;
+      columns: 5 155px;
+      column-gap: 12px;
+    }
+    .tile {
+      position: relative;
+      break-inside: avoid;
+      width: 100%;
+      margin: 0 0 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 18px;
+      background: #151722;
+      box-shadow: 0 14px 30px rgba(0,0,0,.16);
+      transform: translateZ(0);
+    }
+    .tile:nth-child(1) { height: 220px; }
+    .tile:nth-child(2) { height: 345px; }
+    .tile:nth-child(3) { height: 278px; }
+    .tile:nth-child(4) { height: 190px; }
+    .tile:nth-child(5) { height: 310px; }
+    .tile:nth-child(6) { height: 230px; }
+    .tile:nth-child(7) { height: 360px; }
+    .tile:nth-child(8) { height: 250px; }
+    .tile:nth-child(9) { height: 330px; }
+    .tile:nth-child(10) { height: 205px; }
+    .tile:nth-child(11) { height: 290px; }
+    .tile:nth-child(12) { height: 340px; }
+    .tile:nth-child(1) .art,
+    .tile:nth-child(5) .art,
+    .tile:nth-child(9) .art,
+    .tile:nth-child(12) .art {
+      background:
+        linear-gradient(rgba(5,7,12,.04), rgba(5,7,12,.18)),
+        url("frencie-flowers.jpg") center 58% / cover no-repeat;
+    }
+    .art {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 58%, var(--petal) 0 4%, transparent 5%),
+        radial-gradient(ellipse at 42% 53%, var(--petal) 0 14%, transparent 15%),
+        radial-gradient(ellipse at 58% 53%, var(--petal) 0 15%, transparent 16%),
+        radial-gradient(ellipse at 50% 42%, #e6b8c8 0 13%, transparent 14%),
+        radial-gradient(ellipse at 50% 65%, #ffd1dc 0 12%, transparent 13%),
+        linear-gradient(155deg, #151d30, #090b12 70%);
+    }
+    .tile:nth-child(3n) .art {
+      background:
+        radial-gradient(ellipse at 50% 50%, #cbe5f4 0 3%, transparent 4%),
+        radial-gradient(ellipse at 50% 42%, rgba(158,187,221,.95) 0 9%, transparent 10%),
+        radial-gradient(ellipse at 42% 56%, rgba(138,184,213,.9) 0 13%, transparent 14%),
+        radial-gradient(ellipse at 61% 58%, rgba(214,154,204,.88) 0 13%, transparent 14%),
+        linear-gradient(145deg, #17202c, #090b12 72%);
+    }
+    .tile:nth-child(4n) .art {
+      background:
+        radial-gradient(ellipse at 50% 53%, #f2d2d8 0 3%, transparent 4%),
+        repeating-radial-gradient(ellipse at 50% 55%, rgba(231,168,185,.9) 0 7%, rgba(143,75,99,.8) 8% 10%, transparent 11% 16%),
+        linear-gradient(145deg, #25202a, #090a10);
+    }
+    .art::before {
+      content: "";
+      position: absolute;
+      left: 49%;
+      bottom: -8%;
+      width: 2px;
+      height: 70%;
+      background: linear-gradient(transparent, #647a62 30%, #94a684);
+      box-shadow: -18px 28px 0 -0.5px #5e7358, 24px 20px 0 -0.5px #718568;
+      transform: rotate(3deg);
+      opacity: .72;
+    }
+    .art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 42px, rgba(111,147,174,.08) 43px 44px),
+        linear-gradient(transparent 70%, rgba(8,9,12,.75));
+      mix-blend-mode: screen;
+    }
+    .duration {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 3;
+      padding: 5px 7px;
+      border-radius: 7px;
+      color: #fff;
+      background: rgba(0,0,0,.58);
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .bloom-p {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      transform: rotate(var(--r)) scale(.18);
+      opacity: .15;
+      transition: transform 2.2s cubic-bezier(.16,.72,.16,1) var(--d), opacity 1.2s ease var(--d);
+    }
+    .bloomed .bloom-p { transform: rotate(0) scale(1); opacity: 1; }
+    .stem {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.5s .2s ease;
+    }
+    .bloomed .stem { stroke-dashoffset: 0; }
+    #confetti {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    @media (max-width: 760px) {
+      .topbar { height: 58px; padding: 0 12px; }
+      .brand { margin-right: 10px; }
+      .brand span:last-child { display: none; }
+      .search { max-width: none; }
+      .top-actions .icon-button:first-child { display: none; }
+      .scene {
+        grid-template-columns: 1fr;
+        padding: 58px 10px 0;
+      }
+      .love-card {
+        position: fixed;
+        left: 50%;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        width: min(92vw, 390px);
+        margin: 0;
+      }
+      .card-image { height: min(43vh, 360px); }
+      .moodboard {
+        height: calc(100dvh - 58px);
+        padding: 10px 0 0;
+        columns: 2 145px;
+        column-gap: 8px;
+      }
+      .moodboard::after {
+        content: "";
+        position: fixed;
+        z-index: 8;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 190px;
+        pointer-events: none;
+        background: linear-gradient(transparent, rgba(8,9,13,.95));
+      }
+      .tile:nth-child(n+9) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="brand"><span class="brand-mark">P</span><span>Frencie</span></div>
+    <div class="search">⌕ &nbsp; Search flowers, dreams, love...</div>
+    <div class="top-actions">
+      <button class="icon-button" type="button" aria-label="Notifications">♡</button>
+      <button class="icon-button" type="button" aria-label="Profile">F</button>
+    </div>
+  </nav>
+
+  <main class="scene" id="scene">
+    <article class="love-card">
+      <div class="card-image">
+        <svg class="card-flower" viewBox="-130 -125 260 260" role="img" aria-label="A blooming pink peony">
+          <defs>
+            <linearGradient id="outer" x1="0" y1="1" x2="0" y2="0">
+              <stop stop-color="#a73d62"/><stop offset=".55" stop-color="#df8fa7"/><stop offset="1" stop-color="#ffe2e8"/>
+            </linearGradient>
+            <linearGradient id="inner" x1="0" y1="1" x2="0" y2="0">
+              <stop stop-color="#84284c"/><stop offset=".65" stop-color="#cf6688"/><stop offset="1" stop-color="#ffd0dc"/>
+            </linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation=".35"/></filter>
+          </defs>
+          <g filter="url(#soft)">
+            <path class="stem" d="M0 42Q18 78-8 128" fill="none" stroke="#718566" stroke-width="6" stroke-linecap="round"/>
+            <path d="M-3 88Q-52 56-103 67Q-82 101-45 91Q-69 116-89 129Q-28 126-3 88Z" fill="#829a78"/>
+            <path d="M3 94Q49 60 102 70Q88 102 54 98Q75 118 88 132Q31 128 3 94Z" fill="#6d8464"/>
+            <g id="petals" transform="translate(0 30)"></g>
+          </g>
+        </svg>
+        <div class="card-copy">
+          <p class="eyebrow" id="eyebrow">A little question</p>
+          <h1 id="text" aria-live="polite">Frencie, do you love me?</h1>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="yes" type="button">Yes, always</button>
+        <button id="no" type="button">No</button>
+      </div>
+    </article>
+
+    <section class="moodboard" aria-label="Floral inspiration gallery">
+      <div class="tile" style="--petal:#c8e1ed"><div class="art"></div><span class="duration">AI</span></div>
+      <div class="tile" style="--petal:#ef9bb1"><div class="art"></div><span class="duration">2:44</span></div>
+      <div class="tile" style="--petal:#99caed"><div class="art"></div></div>
+      <div class="tile" style="--petal:#f0c7d5"><div class="art"></div><span class="duration">0:18</span></div>
+      <div class="tile" style="--petal:#e88aaa"><div class="art"></div></div>
+      <div class="tile" style="--petal:#b9d9ee"><div class="art"></div><span class="duration">1:00</span></div>
+      <div class="tile" style="--petal:#f1b7c6"><div class="art"></div></div>
+      <div class="tile" style="--petal:#9eb4cf"><div class="art"></div><span class="duration">0:08</span></div>
+      <div class="tile" style="--petal:#df718f"><div class="art"></div></div>
+      <div class="tile" style="--petal:#efcad5"><div class="art"></div><span class="duration">AI</span></div>
+      <div class="tile" style="--petal:#a7bfe1"><div class="art"></div></div>
+      <div class="tile" style="--petal:#ed8ea9"><div class="art"></div><span class="duration">2:51</span></div>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const text = document.getElementById("text");
+    const eyebrow = document.getElementById("eyebrow");
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+
+    const rings = [
+      [[-78,95,68],[78,95,68],[-46,112,80],[46,112,80],[-18,120,82],[18,120,82]],
+      [[-66,82,54],[66,82,54],[-34,96,54],[34,96,54],[0,102,58]],
+      [[-48,72,38],[48,72,38],[-28,82,34],[28,82,34],[-10,88,32],[10,88,32]],
+      [[-32,58,26],[32,58,26],[-16,66,24],[16,66,24],[0,70,28]]
+    ];
+    let petals = "";
+    rings.forEach((ring, ringIndex) => {
+      ring.forEach(([angle,length,width], petalIndex) => {
+        const h = width / 2;
+        petals += `<g class="bloom-p" style="--r:${angle}deg;--d:${ringIndex*.28+petalIndex*.025}s">
+          <path d="M0 0 C${-h*.82} ${-length*.12} ${-h*1.15} ${-length*.58} ${-h*.88} ${-length*.88}
+            Q${-h*.7} ${-length*1.03} ${-h*.3} ${-length*.94}
+            Q0 ${-length*1.1} ${h*.34} ${-length*.95}
+            Q${h*.7} ${-length*1.02} ${h*.88} ${-length*.86}
+            C${h*1.16} ${-length*.56} ${h*.82} ${-length*.1} 0 0Z"
+            fill="url(#${ringIndex < 2 ? "outer" : "inner"})" stroke="#b94d70" stroke-opacity=".48" stroke-width=".8"/>
+        </g>`;
+      });
+    });
+    document.getElementById("petals").innerHTML = petals;
+
+    const messages = [
+      "Frencie, you are beautiful to me.",
+      "Your smile is my favorite thing.",
+      "I would choose you again and again.",
+      "Merry Christmas, my love.",
+      "You make ordinary moments feel magical."
+    ];
+    let messageIndex = 0;
+    let accepted = false;
+    function swapText(nextText) {
+      text.classList.add("swap");
+      setTimeout(() => {
+        text.textContent = nextText;
+        text.classList.remove("swap");
+      }, 250);
+    }
+    yes.addEventListener("click", () => {
+      if (!accepted) {
+        accepted = true;
+        scene.classList.add("bloomed");
+        eyebrow.textContent = "For Frencie";
+        swapText("I love you too, Frencie. This peony bloomed for you.");
+        no.hidden = true;
+        yes.textContent = "One more note";
+        launchConfetti();
+      } else {
+        swapText(messages[messageIndex++ % messages.length]);
+      }
+    });
+    let tries = 0;
+    no.addEventListener("click", () => {
+      if (accepted) return;
+      const prompts = ["Are you sure?", "Think again, please.", "The peony is waiting for you.", "That button looks suspicious..."];
+      const labels = ["🥺", "😢", "😭", "❤️"];
+      const index = Math.min(tries++, labels.length - 1);
+      eyebrow.textContent = labels[index];
+      swapText(prompts[index]);
+      no.style.transform = `scale(${Math.max(.72,1-tries*.07)})`;
+      yes.style.transform = `scale(${Math.min(1.09,1+tries*.03)})`;
+    });
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth*dpr;
+      canvas.height = innerHeight*dpr;
+      ctx.scale(dpr,dpr);
+      const colors = ["#f09ab3","#c95c7c","#ffd3df","#fff1a8","#91a68a"];
+      const pieces = Array.from({length:90}, () => ({
+        x: innerWidth*(.15+Math.random()* .7),
+        y: innerHeight*(.25+Math.random()* .18),
+        vx:(Math.random()-.5)*5,
+        vy:-3-Math.random()*5,
+        r:3+Math.random()*5,
+        color:colors[Math.floor(Math.random()*colors.length)],
+        rotation:Math.random()*Math.PI,
+        spin:(Math.random()-.5)*.16
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0,0,innerWidth,innerHeight);
+        pieces.forEach(p => {
+          p.x+=p.vx; p.vy+=.12; p.y+=p.vy; p.rotation+=p.spin;
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rotation);
+          ctx.fillStyle=p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.65); ctx.restore();
+        });
+        if (++frame < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0,0,innerWidth,innerHeight);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
